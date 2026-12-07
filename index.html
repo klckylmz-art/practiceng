@@ -104,6 +104,12 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 50px}
 .e-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.e-btns button{padding:15px;border-radius:12px;border:0;font-weight:700;font-size:16px;cursor:pointer}.e-yes{background:var(--ok);color:#fff}.e-no{background:var(--line);color:inherit}
 .e-cnt{font-size:14px;color:var(--mute);text-align:center;margin-bottom:30px}
 </style>
+<style>
+.a2hs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;background:var(--deep);color:#fff;border-radius:16px;padding:14px 14px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:520px;margin:0 auto}
+.a2hs b{display:block;font-size:16px;margin-bottom:4px}.a2hs p{margin:0 0 10px;font-size:14px;color:#d6d9ee}
+.a2hs div{display:flex;gap:8px}.a2hs button{flex:1;padding:11px;border-radius:10px;border:0;font-weight:700;font-size:15px;cursor:pointer}
+.a2hs .y{background:#34c38f;color:#10251b}.a2hs .dl{display:block;width:100%;margin-bottom:8px;padding:12px;border-radius:10px;border:0;background:#fff;color:#1f2440;font-weight:700;font-size:15px;cursor:pointer}.a2hs .n{background:#3b4370;color:#fff}
+</style>
 <script>
 const TESTS=[],HARD=[],TRAP=[],MERR=[];
 TESTS.push({topic:"Verb Tenses",c:[
@@ -3617,6 +3623,7 @@ MERR.push({topic:"Confusing Words & Usage",i:[
 
 </script>
 <script>
+const __SNAP='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3737,6 +3744,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   else if(b.id==='eknew'){learned.add(deck[di]);eSave();di++;rev=false;eRender()}else if(b.id==='eagain'){deck.push(deck[di]);di++;rev=false;eRender()}});
 
 nav();
+
+(function(){
+  const K='a2hs-state';let v=null;try{v=localStorage.getItem(K)}catch(e){}
+  const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(standalone||v==='added')return;
+  try{const until=+sessionStorage.getItem(K);if(until)return}catch(e){}
+  let deferred=null;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const how=ios?'Safari’de alttaki Paylaş (□↑) düğmesine dokun, sonra “Ana Ekrana Ekle”yi seç.':'Tarayıcı menüsünü (⋮) aç ve “Ana ekrana ekle”yi seç.';
+  function show(){if(document.querySelector('.a2hs'))return;const d=document.createElement('div');d.className='a2hs';
+    const dl=location.protocol!=='file:';d.innerHTML=`<b>Ana ekrana ekle</b><p>${deferred?'Uygulamayı tek dokunuşla açmak için ana ekranına ekle.':(dl?'Dosyayı telefonuna indir, internetsiz açılır. ':'')+how}</p>${dl?'<button class="dl">⬇ Telefona indir</button>':''}<div><button class="y">${deferred?'Ekle':'Ekledim'}</button><button class="n">Sonra</button></div>`;
+    const db=d.querySelector('.dl');if(db)db.onclick=async()=>{const t=__SNAP;try{const dlc=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+      if(dlc){await dlc.save({filename:'iTEP Grammar.html',data:t});return}
+      const u=URL.createObjectURL(new Blob([t],{type:'text/html'}));const x=document.createElement('a');x.href=u;x.download='iTEP Grammar.html';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){db.textContent='İndirme iptal edildi — tekrar dene'}};
+    document.body.appendChild(d);
+    d.querySelector('.y').onclick=async()=>{if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')try{localStorage.setItem(K,'added')}catch(e){}}else{try{localStorage.setItem(K,'added')}catch(e){}}d.remove()};
+    d.querySelector('.n').onclick=()=>{try{sessionStorage.setItem(K,'1')}catch(e){}d.remove()}}
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const o=document.querySelector('.a2hs');if(o)o.remove();show()});
+  window.addEventListener('appinstalled',()=>{try{localStorage.setItem(K,'added')}catch(e){}const o=document.querySelector('.a2hs');if(o)o.remove()});
+  setTimeout(show,1500);
+})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
